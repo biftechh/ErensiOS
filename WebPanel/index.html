@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ErensiOS</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" id="connDot"></span>
+    <h1>ErensiOS</h1>
+  </div>
+  <span class="ver">v0.1.0</span>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-view="view-status">Durum</button>
+  <button class="tab-btn" data-view="view-wifi">Wi-Fi</button>
+  <button class="tab-btn" data-view="view-ble">Bluetooth</button>
+  <button class="tab-btn" data-view="view-system">Sistem</button>
+</nav>
+
+<main>
+
+  <!-- DURUM -->
+  <section id="view-status" class="view active">
+    <div class="card">
+      <h2>Erişim Noktası</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">SSID</div><div class="value" id="apSsid">-</div></div>
+        <div class="stat"><div class="label">Kanal</div><div class="value" id="apChannel">-</div></div>
+        <div class="stat"><div class="label">Bağlı İstemci</div><div class="value" id="apClients">0</div></div>
+        <div class="stat"><div class="label">IP</div><div class="value" id="apIp">-</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sistem Durumu</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Çalışma Süresi</div><div class="value" id="sUptime">-</div></div>
+        <div class="stat"><div class="label">Boş RAM</div><div class="value" id="sHeap">-</div></div>
+        <div class="stat"><div class="label">Wi-Fi Tarama</div><div class="value" id="sWifiState">Boşta</div></div>
+        <div class="stat"><div class="label">BLE Tarama</div><div class="value" id="sBleState">Boşta</div></div>
+      </div>
+    </div>
+
+    <div class="notice">
+      Bu panel yalnızca kendi cihazlarınızda ve izin verilen test ortamlarında kullanım içindir.
+    </div>
+  </section>
+
+  <!-- WIFI -->
+  <section id="view-wifi" class="view">
+    <div class="card">
+      <h2>Wi-Fi Tarama</h2>
+      <div class="row">
+        <button class="btn primary" id="btnWifiStart">Taramayı Başlat</button>
+        <button class="btn danger" id="btnWifiStop">Durdur</button>
+      </div>
+      <div class="list" id="wifiList">
+        <div class="empty">Henüz tarama yapılmadı.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kanal Analizi</h2>
+      <div class="channel-bars" id="channelBars"></div>
+    </div>
+  </section>
+
+  <!-- BLUETOOTH -->
+  <section id="view-ble" class="view">
+    <div class="card">
+      <h2>BLE Tarama</h2>
+      <div class="row">
+        <button class="btn primary" id="btnBleStart">Taramayı Başlat</button>
+        <button class="btn danger" id="btnBleStop">Durdur</button>
+      </div>
+      <div class="list" id="bleList">
+        <div class="empty">Henüz tarama yapılmadı.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Bluetooth Classic</h2>
+      <div class="row">
+        <button class="btn primary" id="btnBtcStart">Cihaz Keşfet</button>
+      </div>
+      <div class="list" id="btcList">
+        <div class="empty">Henüz keşif yapılmadı.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section id="view-system" class="view">
+    <div class="card">
+      <h2>Donanım Bilgisi</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Chip</div><div class="value" id="hwChip">-</div></div>
+        <div class="stat"><div class="label">Flash</div><div class="value" id="hwFlash">-</div></div>
+        <div class="stat"><div class="label">CPU</div><div class="value" id="hwCpu">-</div></div>
+        <div class="stat"><div class="label">SDK</div><div class="value" id="hwSdk">-</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Wi-Fi Yapılandırması</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Mod</div><div class="value">AP</div></div>
+        <div class="stat"><div class="label">MAC</div><div class="value" id="hwMac">-</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">ErensiOS 0.1.0 · 192.168.4.1</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
