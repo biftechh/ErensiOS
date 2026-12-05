@@ -22,6 +22,11 @@ jobs:
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
 
+            - name: Bluetooth kutuphanelerini listele (teshis)
+        run: |
+          echo "--- libraries klasörü ---"
+          ls /home/runner/.arduino15/packages/esp32/hardware/esp32/*/libraries/ | grep -i -E "ble|bluetooth" || echo "BLE/Bluetooth klasoru bulunamadi"
+
       - name: Derle
         run: |
           arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir ./build Firmware/ErensiOS
