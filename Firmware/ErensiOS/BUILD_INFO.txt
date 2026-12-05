@@ -1,0 +1,12 @@
+ErensiOS.bin bu pakette YOKTUR.
+
+Neden: .bin dosyasi, kaynak koddan gercek bir ESP32 derleyicisiyle (arduino-cli
++ esp32 board paketi) uretilir. Bu proje bulut ortaminda, gercek bir ESP32
+toolchain'i olmadan hazirlandi; bu yuzden sahte/bos bir .bin dosyasi koymak
+yerine, README.md'de anlatilan adimlarla kendi .bin dosyanizi uretmenizi
+oneriyorum:
+
+  arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir ./build .
+
+Bu komut calistiktan sonra ./build/ErensiOS.ino.bin dosyasini bu klasore
+ErensiOS.bin olarak kopyalayabilirsiniz.
